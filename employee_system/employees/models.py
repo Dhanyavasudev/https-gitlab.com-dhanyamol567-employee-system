@@ -19,6 +19,10 @@ class DynamicField(models.Model):
 
 class Employee(models.Model):
 
+    form = models.ForeignKey('DynamicField', on_delete=models.CASCADE)
+
+    data = models.JSONField()
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -30,3 +34,7 @@ class EmployeeData(models.Model):
     employee = models.ForeignKey(Employee,on_delete=models.CASCADE)
     field = models.ForeignKey(DynamicField,on_delete=models.CASCADE)
     value = models.TextField()
+
+
+
+
