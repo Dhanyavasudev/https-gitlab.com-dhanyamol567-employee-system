@@ -1,93 +1,187 @@
-# Employee-System
+Employee Management System
+Machine Test Project
+
+This project is developed as part of a Machine Test to build an Employee Management System using Django and Django REST Framework.
+
+The system allows users to authenticate, design dynamic forms for employee details, create employees using those forms, and manage employee records.
+
+Features
+Authentication & Profile Management
+
+The application supports complete user authentication.
+
+Register
+
+Users can create a new account.
+
+Login
+
+Users can log in and receive JWT Access and Refresh Tokens for authentication.
+
+Change Password
+
+Authenticated users can change their password.
+
+Profile
+
+Users can view and update their profile details.
+
+Employee Management
+Dynamic Form Builder
+
+The system allows users to create dynamic forms.
+
+Features include:
+
+Add new fields dynamically
+
+Select field types such as:
+
+Text
+
+Number
+
+Date
+
+Password
+
+Rearrange fields using Drag and Drop
+
+Store dynamic form structure in the database
+
+Employee Creation
+
+Employees can be created using the dynamic form fields.
+
+Features:
+
+Form fields are generated dynamically
+
+Employee details are submitted using AJAX / Fetch API
+
+Data is stored in the database
+
+Employee Listing
+
+Displays a list of all employees.
+
+Features:
+
+View all employee records
+
+Display values based on dynamic fields
+
+Search employees using field values
+
+Delete employee records
+
+API Development
+
+All functionalities are also implemented using REST APIs.
+
+Authentication APIs :--
+      API	                    Method	        Description
+/api/accounts/register/	        POST	        Register user
+/api/accounts/login/	        POST	        Login user
+/api/accounts/change-password/	POST	        Change password
+/api/accounts/profile/	GET /   PUT	            View or update profile
+
+Dynamic Form APIs:--
+
+API	                    Method	Description
+/employee/create-field/	POST	Create dynamic field
+/employee/fields/	    GET	    Get dynamic fields
+
+Employee APIs:--
+API	                       Method	Description
+/employee/create-employee/	POST	Create employee
+/employee/employee-list/	GET	    List employees
+/employee/delete/<id>/	    DELETE	Delete employee
+Technology Stack
+
+Backend
+
+Python
+
+Django
+
+Django REST Framework
+
+JWT Authentication
+
+Frontend
+
+HTML
+
+CSS
+
+JavaScript
+
+AJAX / Fetch API
+
+Database
+
+SQLite
+
+Version Control
+
+Git
 
 
+Project Structure
+employee_management_system
+│
+├── accounts
+│   ├── models.py
+│   ├── serializers.py
+│   ├── views.py
+│   └── urls.py
+│
+├── employee
+│   ├── models.py
+│   ├── serializers.py
+│   ├── views.py
+│   └── urls.py
+│
+├── templates
+│   ├── login.html
+│   ├── register.html
+│   ├── profile.html
+│   ├── form_builder.html
+│   ├── employee_create.html
+│   └── employee_list.html
+│
+├── static
+│   ├── css
+│   └── js
+│
+├── manage.py
+└── README.md
+Installation
+Clone Repository
+git clone https://github.com/yourusername/employee-management-system.git
+Navigate to Project
+cd employee-management-system
+Create Virtual Environment
+python -m venv env
 
-## Getting started
+Activate environment
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+env\Scripts\activate
+Install Dependencies
+pip install -r requirements.txt
+Run Migrations
+python manage.py makemigrations
+python manage.py migrate
+Run Development Server
+python manage.py runserver
+Access Application
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Open in browser:
 
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/dhanyamol567/employee-system.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.com/dhanyamol567/employee-system/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+http://127.0.0.1:8000/login/
+http://127.0.0.1:8000/register/
+http://127.0.0.1:8000/profile/
+http://127.0.0.1:8000/employee/form-builder/
+http://127.0.0.1:8000/employee/create-employee/
+http://127.0.0.1:8000/employee/employee-list/

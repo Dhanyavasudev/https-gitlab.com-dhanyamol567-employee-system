@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Builder</title>
+
+<style>
+
+body{
+font-family: Arial;
+padding:40px;
+}
+
+.container{
+width:500px;
+border:2px solid black;
+padding:20px;
+margin-bottom:20px;
+}
+
+.field-row{
+display:flex;
+gap:10px;
+margin-bottom:10px;
+}
+
+input,select{
+padding:6px;
+}
+
+button{
+padding:6px 12px;
+cursor:pointer;
+}
+
+#fields{
+margin-top:20px;
+}
+
+.field-item{
+border:1px solid #ccc;
+padding:10px;
+margin-bottom:10px;
+background:#f7f7f7;
+cursor:move;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Dynamic Form Builder</h2>
+
+<div class="container">
+
+<div class="field-row">
+
+<input type="text" id="label" placeholder="Label">
+
+<select id="type">
+<option value="text">Text</option>
+<option value="number">Number</option>
+<option value="date">Date</option>
+<option value="password">Password</option>
+</select>
+
+<button onclick="addField()">Add Field</button>
+
+</div>
+
+</div>
+
+<div id="fields"></div>
+
+<button onclick="saveFields()">Save</button>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+<script>
+
+let fields=[]
+
+function addField(){
+
+let label=document.getElementById("label").value
+let type=document.getElementById("type").value
+
+let field={
+label:label,
+field_type:type
+}
+
+fields.push(field)
+
+renderFields()
+
+document.getElementById("label").value=""
+}
+
+function renderFields(){
+
+let container=document.getElementById("fields")
+container.innerHTML=""
+
+fields.forEach((f,index)=>{
+
+let div=document.createElement("div")
+div.className="field-item"
+
+div.innerHTML=`
+${f.label} (${f.field_type})
+`
+
+container.appendChild(div)
+
+})
+
+}
+
+new Sortable(fields,{
+animation:150
+})
+
+async function saveFields(){
+
+for(let i=0;i<fields.length;i++){
+
+await fetch("/api/employee/create-field/",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer YOUR_TOKEN"
+},
+
+body:JSON.stringify({
+label:fields[i].label,
+field_type:fields[i].field_type,
+order:i+1
+})
+
+})
+
+}
+
+alert("Fields saved")
+
+}
+
+</script>
+
+</body>
+</html>
