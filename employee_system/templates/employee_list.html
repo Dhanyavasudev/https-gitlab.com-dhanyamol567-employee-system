@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Employee List</title>
+</head>
+
+<body>
+
+<h2>Employees</h2>
+
+<table border="1" cellpadding="10">
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Data</th>
+</tr>
+
+</thead>
+
+<tbody id="employees"></tbody>
+
+</table>
+
+<script>
+
+async function loadEmployees(){
+
+let res=await fetch("/api/employee/employees/",{
+headers:{
+"Authorization":"Bearer YOUR_TOKEN"
+}
+})
+
+let data=await res.json()
+
+let tbody=document.getElementById("employees")
+
+data.employees.forEach(emp=>{
+
+let tr=document.createElement("tr")
+
+tr.innerHTML=`
+<td>${emp.employee_id}</td>
+<td>${JSON.stringify(emp.data)}</td>
+`
+
+tbody.appendChild(tr)
+
+})
+
+}
+
+loadEmployees()
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<h2>Create Employee</h2>
+
+<form id="employeeForm">
+
+{% for field in fields %}
+
+<label>{{ field.label }}</label>
+
+<input type="{{ field.field_type }}" data-id="{{ field.id }}">
+
+<br><br>
+
+{% endfor %}
+
+<button type="submit">Create Employee</button>
+
+</form>
+
+<script>
+
+document.getElementById("employeeForm").onsubmit = async function(e){
+
+e.preventDefault()
+
+let inputs = document.querySelectorAll("#employeeForm input")
+
+let fields = []
+
+inputs.forEach(input => {
+
+fields.push({
+field_id: input.dataset.id,
+value: input.value
+})
+
+})
+
+let res = await fetch("/employee/create-employee/", {
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+fields:fields
+})
+
+})
+
+let data = await res.json()
+
+alert(data.message)
+
+}
+
+</script>
