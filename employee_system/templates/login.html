@@ -5,8 +5,25 @@
 
 <style>
 body{font-family:Arial;padding:40px}
-input{display:block;margin-bottom:10px;padding:8px;width:250px}
-button{padding:8px 15px}
+
+input{
+display:block;
+margin-bottom:10px;
+padding:8px;
+width:250px
+}
+
+button{
+padding:8px 15px;
+margin-bottom:10px
+}
+
+.box{
+border:1px solid #ccc;
+padding:20px;
+width:300px;
+margin-bottom:30px
+}
 </style>
 
 </head>
@@ -14,6 +31,8 @@ button{padding:8px 15px}
 <body>
 
 <h2>Login</h2>
+
+<div class="box">
 
 <form id="loginForm">
 
@@ -27,7 +46,32 @@ button{padding:8px 15px}
 
 <p id="msg"></p>
 
+</div>
+
+<hr>
+
+<h2>Change Password</h2>
+
+<div class="box">
+
+<form id="changePasswordForm">
+
+<input type="password" id="old_password" placeholder="Old Password" required>
+
+<input type="password" id="new_password" placeholder="New Password" required>
+
+<button type="submit">Change Password</button>
+
+</form>
+
+<p id="passmsg"></p>
+
+</div>
+
+
 <script>
+
+/* LOGIN */
 
 document.getElementById("loginForm").onsubmit = async function(e){
 
@@ -65,6 +109,48 @@ window.location.href="/profile/"
 }else{
 
 document.getElementById("msg").innerHTML=data.reason
+
+}
+
+}
+
+
+/* CHANGE PASSWORD */
+
+document.getElementById("changePasswordForm").onsubmit = async function(e){
+
+e.preventDefault()
+
+let old_password = document.getElementById("old_password").value
+let new_password = document.getElementById("new_password").value
+
+let token = localStorage.getItem("access")
+
+let res = await fetch("/api/accounts/change-password/",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer " + token
+},
+
+body:JSON.stringify({
+old_password:old_password,
+new_password:new_password
+})
+
+})
+
+let data = await res.json()
+
+if(data.status){
+
+document.getElementById("passmsg").innerHTML="Password changed successfully"
+
+}else{
+
+document.getElementById("passmsg").innerHTML=data.reason
 
 }
 
